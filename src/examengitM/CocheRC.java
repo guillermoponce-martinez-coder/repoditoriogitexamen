@@ -2,7 +2,7 @@ package examengitM;
 
 /**
  *
- * @author Jorge
+ * @author Guillermo Ponce
  */
 public class CocheRC {
 
@@ -23,4 +23,44 @@ public class CocheRC {
         this.direccion = direccion;
         this.bateria = bateria;
     }
+
+    int acelerar() {
+        if (bateria > 0) {
+            if (velocidad + 10 <= 100) {
+                velocidad = velocidad + 10;
+            } else {
+                velocidad = 100;
+            }
+            bateria = bateria - 5;
+        }
+        return velocidad;
+    }
+
+    int frenar() {
+        if (velocidad - 10 >= 0) {
+            velocidad = velocidad - 10;
+        } else {
+            velocidad = 0;
+        }
+        return velocidad;
+    }
+
+    String girar(String nuevaDireccion) {
+        if (nuevaDireccion.equalsIgnoreCase("Izquierda") 
+                || nuevaDireccion.equalsIgnoreCase("Derecha") 
+                || nuevaDireccion.equalsIgnoreCase("Recto")) {
+            this.direccion = nuevaDireccion;
+        }
+        return direccion;
+    }
+
+
+
+
+
+
+
+
+
+
 }
